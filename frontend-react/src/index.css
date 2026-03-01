@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Reset ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #111214;
+  color: #c9cdd4;
+  font-family: 'Roboto Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #1a1c1f; }
+::-webkit-scrollbar-thumb { background: #2e3035; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #3e4045; }
+
+/* ── Scanline (çok hafif) ── */
+.scanline {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background-image: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(255,255,255,0.006) 2px, rgba(255,255,255,0.006) 3px
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PANEL  — DJI referans görseli: koyu antrasit, yuvarlak köşe, ince border
+───────────────────────────────────────────────────────────────────────────── */
+.panel {
+  background: #18191d;
+  border: 1px solid #23252a;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.035) inset,
+    0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Üst kenar ince ışık çizgisi */
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 12%; right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+}
+
+.panel-header {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #5a5e68;
+  padding: 7px 12px;
+  border-bottom: 1px solid #23252a;
+  background: rgba(0,0,0,0.18);
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   LED
+───────────────────────────────────────────────────────────────────────────── */
+.led {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+/* Yeşil → referanstaki sarı-yeşil ton */
+.led-green { background: #d4d4d8; box-shadow: 0 0 5px #d4d4d888; }
+.led-red   { background: #e05555; box-shadow: 0 0 5px #e0555588; animation: ledBlink 0.45s infinite; }
+.led-amber { background: #d4943a; box-shadow: 0 0 5px #d4943a88; }
+.led-off   { background: #2e3035; }
+
+@keyframes ledBlink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.1; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────────────────────────────────────── */
+.btn {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 7px;
+  transition: all 0.14s ease;
+  padding: 7px 14px;
+  border: 1px solid;
+  outline: none;
+}
+.btn:hover  { filter: brightness(1.15); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); filter: brightness(0.92); }
+
+.btn-danger  { color: #e08080; border-color: #e0505040; background: linear-gradient(135deg,#e0505018,#e0505008); }
+.btn-amber   { color: #b0b0b8; border-color: #d4943a40; background: linear-gradient(135deg,#d4943a18,#d4943a08); }
+.btn-cyan    { color: #6ec6d8; border-color: #4ab8cc40; background: linear-gradient(135deg,#4ab8cc18,#4ab8cc08); }
+.btn-green   { color: #d4d4d8; border-color: #d4d4d840; background: linear-gradient(135deg,#d4d4d818,#d4d4d808); }
+.btn-neutral { color: #5a5e68; border-color: #2e3035;   background: #1a1c1f; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   VALUE DISPLAY
+───────────────────────────────────────────────────────────────────────────── */
+.val-primary   { font-size: 18px; font-weight: 700; color: #e8eaed; }
+.val-secondary { font-size: 12px; font-weight: 600; color: #8a8e98; }
+.val-label     { font-size: 8px;  color: #44474f; letter-spacing: 2px; text-transform: uppercase; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ALERT
+───────────────────────────────────────────────────────────────────────────── */
+.alert-critical {
+  color: #e08080;
+  border-left: 2px solid #e05555;
+  padding-left: 6px;
+  animation: alertPulse 0.65s infinite;
+}
+@keyframes alertPulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   RADAR
+───────────────────────────────────────────────────────────────────────────── */
+.radar-container {
+  background: #0d0e10;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   STAT CARD
+───────────────────────────────────────────────────────────────────────────── */
+.stat-card {
+  background: rgba(0,0,0,0.22);
+  border: 1px solid #23252a;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   INPUT
+───────────────────────────────────────────────────────────────────────────── */
+input[type="number"], input[type="text"] {
+  background: #1a1c1f;
+  border: 1px solid #2e3035;
+  border-radius: 6px;
+  color: #c9cdd4;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11px;
+  padding: 4px 8px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input[type="number"]:focus, input[type="text"]:focus {
+  border-color: #44474f;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   LOCK-ON
+───────────────────────────────────────────────────────────────────────────── */
+@keyframes lockSpin {
+  from { transform: translate(-50%,-50%) rotate(0deg); }
+  to   { transform: translate(-50%,-50%) rotate(360deg); }
+}

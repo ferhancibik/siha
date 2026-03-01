@@ -1,0 +1,57 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: ./backend-go
+      dockerfile: Dockerfile
+    container_name: aydakar-backend
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - aydakar-net
+    labels:
+      - "com.aydakar.service=backend"
+      - "com.aydakar.version=1.0.0"
+
+  simulator:
+    build:
+      context: ./simulator-python
+      dockerfile: Dockerfile
+    container_name: aydakar-simulator
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    environment:
+      - BACKEND_WS_URL=ws://backend:8080/ws
+    networks:
+      - aydakar-net
+    labels:
+      - "com.aydakar.service=simulator"
+
+  frontend:
+    build:
+      context: ./frontend-react
+      dockerfile: Dockerfile
+    container_name: aydakar-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - aydakar-net
+    labels:
+      - "com.aydakar.service=frontend"
+
+networks:
+  aydakar-net:
+    driver: bridge
+    name: aydakar-tactical-network
